@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "Material Delivery API",
+    "_postman_id": "c79c8b60-00e0-11ef-8ff0-1234567890ab",
+    "description": "Postman Collection for testing Material Delivery API with FastAPI + MongoDB",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"customer_name\": \"Asha\",\n    \"address\": \"MG Road, Bengaluru\",\n    \"phone\": \"9876543210\",\n    \"item\": \"Cement\",\n    \"quantity\": 20,\n    \"price\": 350.0\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/orders",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["orders"]
+        }
+      }
+    },
+    {
+      "name": "Get All Orders",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/orders",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["orders"]
+        }
+      }
+    },
+    {
+      "name": "Get Single Order",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/orders/{{order_id}}",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["orders", "{{order_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Order",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"status\": \"Delivered\",\n    \"quantity\": 25,\n    \"price\": 400.0\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/orders/{{order_id}}",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["orders", "{{order_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Order",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://127.0.0.1:8000/orders/{{order_id}}",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["orders", "{{order_id}}"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "order_id",
+      "value": "66e2bdb2994fcd94c8a56c51"
+    }
+  ]
+}
